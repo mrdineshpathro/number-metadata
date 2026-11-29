@@ -1,0 +1,283 @@
+.TH PHONE-METADATA 1 "2026-11-29" "phone-metadata 1.5.0" "User Commands"
+.SH NAME
+phone-metadata \- offline phone-number numbering-plan metadata
+.SH SYNOPSIS
+.B phone-metadata
+[\fIOPTIONS\fR]
+.I NUMBER
+.br
+.B phone-metadata
+.B \-\-list\-regions
+.br
+.B phone-metadata
+.B \-\-calling\-code\-info
+.I CODE
+.br
+.B phone-metadata
+.B \-\-region\-info
+.I REGION
+.SH DESCRIPTION
+.B phone-metadata
+reports numbering-plan metadata from the locally installed
+.B phonenumbers
+dataset.
+It makes no network connections at runtime and does not identify a person,
+owner, address, account, or live location.
+.PP
+Use it only for numbers you own or are authorized to check.
+A valid-format number may be unassigned, disconnected, or spoofed.
+Carrier labels may be missing or outdated, especially after number porting.
+A numbering region or time zone is not a person's current location.
+A number-type category (toll-free, premium-rate, shared-cost, VoIP, pager,
+personal-number, and similar) does not establish a call's actual price,
+service, assignment, or reachability.
+.PP
+India (ISO region
+.B IN
+, calling code
+.B +91
+) is supported when the installed phonenumbers dataset lists it.
+Confirm with
+.B \\-\\-doctor
+,
+.B \\-\\-region\\-info IN
+, and
+.B \\-\\-calling\\-code\\-info 91 .
+National Indian input requires
+.B \\-\\-region IN
+and is never guessed.
+Mobile number portability means a prefix does not identify the current
+carrier, telecom circle, state, city, or a person's location.
+.SH OPTIONS
+.TP
+.I NUMBER
+International input must begin with +.
+National-format input requires
+.B \-\-region
+unless a default region is set in configuration.
+Regions are never guessed.
+.TP
+.BR \-\-region " " \fIISO\fR
+ISO 3166-1 alpha-2 numbering-plan region (example: GB).
+.TP
+.B \-\-short
+Analyze
+.I NUMBER
+as a short code using local short-number metadata.
+Requires
+.BR \-\-region .
+Results are plan-based only and are not proof that a code is active,
+reachable, or supported by a carrier.
+This tool never recommends calling a short code.
+.TP
+.B \-\-list\-regions
+List ISO regions and calling codes from local metadata.
+.TP
+.BR \-\-calling\-code\-info " " \fICODE\fR
+Show numbering-plan regions that use a calling code.
+Shared codes are flagged.
+A calling code does not identify one country or the caller's location.
+.TP
+.BR \-\-region\-info " " \fIREGION\fR
+Show a numbering-plan profile: support status, calling codes, and recognized
+number-type categories.
+No numbering ranges or subscriber numbers are shown.
+.TP
+.B \-\-json
+Write JSON to stdout (equivalent to
+.BR \-\-format " json)."
+The attribution banner still goes to stderr.
+.TP
+.BR \-\-format " " \fItext|json|csv\fR
+Output format.
+CSV is written only to stdout; the tool does not create result files.
+.TP
+.BR \-\-fields " " \fILIST\fR
+Comma-separated field names.
+Available fields:
+e164, international, national, country_code, region, possible, valid, type,
+time_zones, description, carrier, provided_as.
+.TP
+.B \-\-redact
+Mask subscriber digits in displayed numbers (text, JSON, and CSV).
+.TP
+.BR \-\-lang ", " \fB\-\-language\fR " " \fICODE\fR
+Interface language for human-readable text (bundled
+.BR en ,
+.BR es ,
+or
+.BR hi ).
+Translations are bundled; nothing is downloaded.
+JSON field names and machine-readable values stay in English.
+.TP
+.BR \-\-display\-digits " " \fIascii|native\fR
+Display-only digits in text output.
+.B native
+uses Devanagari digits for national/international forms.
+E.164, JSON, and comparison stay ASCII.
+.TP
+.BR \-\-color " " \fIauto|always|never\fR
+ANSI color.
+Also respects
+.BR NO_COLOR .
+.TP
+.B \-\-strict\-e164
+Accept only + followed by digits, with no spaces or punctuation.
+E.164 syntax does not prove assignment or activity.
+.TP
+.B \-\-check
+Exit 0 only when the number matches numbering-plan validity rules.
+Exit 1 for invalid numbering-plan input.
+In batch mode every line is still reported; the process exits 1 if any line
+is not plan-valid, or 4 if --max-batch-entries stopped processing.
+Over-length lines are skipped and processing continues.
+.TP
+.BR \-\-compare " " \fIA B\fR
+Report whether two inputs normalize to the same E.164 value.
+Neither number is saved or looked up.
+.TP
+.B \-\-batch
+Read one number per line from stdin (memory only; no temp files).
+.TP
+.B \-\-find\-duplicates
+With
+.B \-\-batch
+, report line numbers of duplicate normalized numbers.
+Honors
+.BR \-\-redact .
+.TP
+.BR \-\-max\-line\-length " " \fIN\fR
+Maximum characters per batch line (default 256).
+.TP
+.BR \-\-max\-batch\-entries " " \fIN\fR
+Maximum batch entries (default 10000). Processing stops when exceeded.
+.TP
+.B \-\-doctor
+Local diagnostics: Python version, package versions, metadata counts.
+No phone number, no network, no sensitive data.
+.TP
+.B \-\-plain
+Screen-reader-friendly text without color or decorative symbols.
+.TP
+.B \-\-web\-links
+Print ordinary public search URLs (Google, Bing, DuckDuckGo) locally.
+Does not contact any website, use a search API, or scrape pages.
+.TP
+.B \-\-open\-web\-search
+After preview and confirmation, open one search URL in the default browser.
+Not offline. Requires
+.BR \-\-web\-provider ,
+.BR \-\-web\-category ,
+.BR \-\-query\-format ,
+and
+.B \-\-confirm\-web\-search
+(or interactive YES).
+.TP
+.BR \-\-web\-site " " \fIDOMAIN\fR
+Add a site:DOMAIN search template. Domains are not crawled.
+.TP
+.B \-\-confirm\-web\-search
+Confirm sharing the query with the search provider.
+.TP
+.B \-\-no\-banner
+Suppress the attribution banner on stderr.
+.TP
+.B \-\-no\-config
+Do not read the optional config file.
+.TP
+.B \-\-help
+Show help.
+.TP
+.B \-\-version
+Show version.
+.SH OUTPUT
+Text, JSON, and CSV describe numbering-plan metadata, not a live lookup.
+JSON field names are stable across
+.BR \-\-lang .
+CSV uses those same English field names as headers.
+.SH EXIT STATUS
+.TP
+.B 0
+Request completed.
+.I possible
+and
+.I valid
+are result fields, not the exit status.
+.TP
+.B 1
+Input could not be parsed.
+.TP
+.B 2
+National-format or short-code input without a region.
+.TP
+.B 3
+Unsupported or ambiguous region, or unknown calling code.
+.TP
+.B 4
+Usage error or unexpected failure.
+.SH FILES
+.TP
+.I ~/.config/phone-metadata/config.toml
+Optional preferences (region, format, color, banner, lang, redact).
+Never created automatically.
+Never put phone numbers in this file.
+Override the path with
+.B PHONE_METADATA_CONFIG
+or disable with
+.B \-\-no\-config
+or
+.BR PHONE_METADATA_NO_CONFIG=1 .
+.SH ENVIRONMENT
+.TP
+.B PHONE_METADATA_REGION
+Default region for national-format or short-code input.
+.TP
+.B PHONE_METADATA_FORMAT
+Default output format: text, json, or csv.
+.TP
+.B PHONE_METADATA_COLOR
+auto, always, or never.
+.TP
+.B PHONE_METADATA_BANNER
+Set to 0 to hide the banner.
+.TP
+.B PHONE_METADATA_LANG
+Interface language code (bundled translations only).
+.TP
+.B PHONE_METADATA_REDACT
+Set to 1 to redact subscriber digits.
+.TP
+.B PHONE_METADATA_CONFIG
+Path to a config file.
+.TP
+.B PHONE_METADATA_NO_CONFIG
+Set to 1 to ignore the config file.
+.TP
+.B NO_COLOR
+Disable ANSI color.
+.SH EXAMPLES
+.nf
+phone-metadata "+1 202 555 0123"
+phone-metadata "020 7946 0018" --region GB
+phone-metadata "+1 202 555 0123" --json
+phone-metadata "+44 20 7946 0018" --fields type,region,valid
+phone-metadata "+1 202 555 0123" --format csv --redact
+phone-metadata --list-regions
+phone-metadata --calling-code-info 1
+phone-metadata --region-info GB
+phone-metadata --region-info IN
+phone-metadata --calling-code-info 91
+phone-metadata --region IN --interactive
+phone-metadata --language hi --region IN --stdin
+phone-metadata 911 --region US --short
+.fi
+.SH CAVEATS
+This program does not look up owners, addresses, accounts, or live location.
+It does not store or log submitted numbers.
+Short-code matches are not a reason to place a call.
+.SH AUTHOR
+Dinesh Pathro
+.SH SEE ALSO
+README.md in the project source,
+https://github.com/mrdineshpathro
+(plain-text URL; this tool does not open or contact it).

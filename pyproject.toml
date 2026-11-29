@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phone-metadata"
+version = "1.5.0"
+description = "Offline phone-number numbering-plan metadata checker"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "Dinesh Pathro" },
+]
+keywords = [
+    "phone",
+    "phonenumbers",
+    "metadata",
+    "offline",
+    "cli",
+    "numbering-plan",
+]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "phonenumbers>=8.13.0,<10",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[project.scripts]
+phone-metadata = "phone_metadata.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/mrdineshpathro"
+GitHub = "https://github.com/mrdineshpathro"
+Instagram = "https://www.instagram.com/mr_dineshpatro"
+Funding = "https://buymeacoffee.com/mrdineshpatro"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+phone_metadata = ["locale/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
