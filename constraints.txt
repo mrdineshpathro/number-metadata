@@ -1,0 +1,4 @@
+# Recorded versions used in development of phone-metadata 1.2.0.
+# Install with: python -m pip install -r requirements.txt -c constraints.txt
+# Offline: add --no-index --find-links=./wheelhouse (never omit --no-index).
+phonenumbers==9.0.44

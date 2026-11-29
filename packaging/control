@@ -1,0 +1,13 @@
+Package: phone-metadata
+Version: 1.5.0
+Section: utils
+Priority: optional
+Architecture: all
+Maintainer: Dinesh Pathro <mrdineshpathro@localhost>
+Depends: python3 (>= 3.9)
+Homepage: https://github.com/mrdineshpathro
+Description: Offline phone-number numbering-plan metadata checker
+ phone-metadata reports numbering-plan metadata from local phonenumbers
+ data. It does not identify people, owners, addresses, accounts, or live
+ location, and it makes no network connections at runtime.
+ Use it only for numbers you own or are authorized to check.

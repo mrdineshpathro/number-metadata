@@ -1,0 +1,4 @@
+# Constrained range. Pin a recorded build with -c constraints.txt.
+# Offline installs must use --no-index --find-links and must not fall back
+# to the network.
+phonenumbers>=8.13.0,<10
